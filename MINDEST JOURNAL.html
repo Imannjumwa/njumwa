@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trading Journal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">📈</div>
+        <div>
+          <h1>TRADING JOURNAL</h1>
+          <p>Plan. Execute. Review. Improve.</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">JOURNAL</div>
+        <button class="nav-link active" data-tab="pre">Pre-Market</button>
+        <button class="nav-link" data-tab="intra">Intra-Market</button>
+        <button class="nav-link" data-tab="post">Post-Market</button>
+        <button class="nav-link" data-tab="calendar">Calendar</button>
+        <div class="nav-section">ANALYTICS</div>
+        <button class="nav-link" data-tab="analytics">Statistics</button>
+        <button class="nav-link" data-tab="performance">Performance</button>
+        <div class="nav-section">RESOURCES</div>
+        <button class="nav-link" data-tab="notes">Notes</button>
+        <button class="nav-link" data-tab="goals">Goals</button>
+        <button class="nav-link" data-tab="strategies">Strategies</button>
+        <div class="nav-section">SETTINGS</div>
+        <button class="nav-link" data-tab="settings">Settings</button>
+      </nav>
+      <div class="sidebar-quote">
+        <p>Success in trading is not about being right, it's about managing risk and staying consistent.</p>
+        <span>— Unknown</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <span class="date-pill" id="currentDate"></span>
+          <h2>Good morning, Trader! 👋</h2>
+          <p>Plan your trades, execute with discipline, review with honesty, and improve daily.</p>
+        </div>
+        <div class="top-stats">
+          <div class="stat-card"><strong id="statTrades">3</strong><span>Trades</span></div>
+          <div class="stat-card"><strong id="statWins">2</strong><span>Wins</span></div>
+          <div class="stat-card"><strong id="statLosses">1</strong><span>Losses</span></div>
+          <div class="stat-card profit"><strong id="statPL">+$186.50</strong><span>P&L</span></div>
+        </div>
+      </header>
+
+      <section class="panel pre-market active" id="pre">
+        <div class="panel-heading">
+          <div>
+            <h3>🌅 PRE-MARKET <span>(Preparation Phase)</span></h3>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h4>Market Bias (Overall)</h4>
+            <select id="biasSelect" data-path="pre.bias">
+              <option value="">Select bias</option>
+              <option>Bullish</option>
+              <option>Bearish</option>
+              <option>Neutral</option>
+            </select>
+            <textarea id="biasWhy" data-path="pre.biasWhy" placeholder="Why? (HTF structure, news, liquidity, etc.)"></textarea>
+          </div>
+              <div class="card">
+            <h4>Setups</h4>
+            <input type="text" data-path="pre.setupMain" placeholder="Primary setup" />
+            <input type="text" data-path="pre.setupAlternate" placeholder="Alternate setup" />
+            <textarea data-path="pre.setupNotes" placeholder="Setup notes..."></textarea>
+          </div>
+          <div class="card">
+            <h4>Pairs / Assets to Watch</h4>
+            <input type="text" data-path="pre.watchAssets" placeholder="Type pairs or assets..." />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h4>Economic News (if any)</h4>
+            <input type="text" data-path="pre.event" placeholder="Event" />
+            <div class="row-gap">
+              <input type="time" data-path="pre.eventTime" />
+              <select data-path="pre.impact">
+                <option value="">Expected impact</option>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+              </select>
+            </div>
+          </div>
+          <div class="card">
+            <h4>Game Plan (Very Important)</h4>
+            <textarea data-path="pre.setups" placeholder="What setups am I looking for?"></textarea>
+            <textarea data-path="pre.beforeEntry" placeholder="What must happen BEFORE I enter a trade?"></textarea>
+            <textarea data-path="pre.avoid" placeholder="What will I AVOID today?"></textarea>
+          </div>
+          <div class="card">
+            <h4>Mental State (Before Trading)</h4>
+            <div class="slider-row">
+              <label>Focus level (1–10): <span id="focusValue">5</span></label>
+              <input type="range" data-path="pre.focusLevel" id="focusLevel" min="1" max="10" value="5" />
+            </div>
+            <input type="text" data-path="pre.emotionsBefore" placeholder="Emotions" />
+            <textarea data-path="pre.notesBefore" placeholder="Notes"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel intra-market" id="intra">
+        <div class="panel-heading">
+          <div>
+            <h3>📈 INTRA-MARKET <span>(Execution Phase)</span></h3>
+          </div>
+          <button class="primary" id="addTrade">+ Add Trade</button>
+        </div>
+        <div class="trade-tabs" id="tradeTabs"></div>
+        <div class="trade-form" id="tradeForm"></div>
+      </section>
+
+      <section class="panel post-market" id="post">
+        <div class="panel-heading">
+          <div>
+            <h3>🌙 POST-MARKET <span>(Review & Growth)</span></h3>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card small-card">
+            <h4>Summary</h4>
+            <input type="text" data-path="post.totalTrades" placeholder="Total Trades" />
+            <input type="text" data-path="post.wins" placeholder="Wins" />
+            <input type="text" data-path="post.losses" placeholder="Losses" />
+            <input type="text" data-path="post.winRate" placeholder="Win Rate (%)" />
+            <input type="text" data-path="post.totalPL" placeholder="Total P&L" />
+          </div>
+          <div class="card small-card">
+            <h4>Best Trade of the Day</h4>
+            <textarea data-path="post.bestTrade" placeholder="Why was it good?"></textarea>
+          </div>
+          <div class="card small-card">
+            <h4>Worst Trade of the Day</h4>
+            <textarea data-path="post.worstTrade" placeholder="What went wrong?"></textarea>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card small-card">
+            <h4>Mistakes Made</h4>
+            <textarea data-path="post.mistakes" placeholder=""></textarea>
+          </div>
+          <div class="card small-card">
+            <h4>What I Did Well</h4>
+            <textarea data-path="post.didWell" placeholder=""></textarea>
+          </div>
+          <div class="card small-card">
+            <h4>Key Lesson of the Day</h4>
+            <textarea data-path="post.keyLesson" placeholder=""></textarea>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card small-card">
+            <h4>Improvement Plan for Tomorrow</h4>
+            <textarea data-path="post.improvement" placeholder=""></textarea>
+          </div>
+          <div class="card small-card">
+            <h4>Mental State (After Trading)</h4>
+            <input type="text" data-path="post.emotions" placeholder="Emotions" />
+            <div class="slider-row">
+              <label>Energy level (1–10): <span id="energyValue">5</span></label>
+              <input type="range" data-path="post.energyLevel" id="energyLevel" min="1" max="10" value="5" />
+            </div>
+          </div>
+          <div class="card small-card">
+            <h4>Notes</h4>
+            <textarea data-path="post.notes" placeholder="Type any additional notes..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="calendar">
+        <div class="panel-heading">
+          <div>
+            <h3>📅 CALENDAR</h3>
+          </div>
+          <button class="primary" id="addCalendarEvent">+ Add Event</button>
+        </div>
+        <div class="grid-2" id="calendarEvents"></div>
+      </section>
+
+      <section class="panel" id="analytics">
+        <div class="panel-heading">
+          <div>
+            <h3>📊 ANALYTICS</h3>
+            <span>Track how the app is analyzing your trading behavior</span>
+          </div>
+        </div>
+        <div class="grid-3 analytics-grid">
+          <div class="card">
+            <h4>Performance Summary</h4>
+            <div class="stats-row"><span>Total trades</span><strong id="analyticsTotalTrades">0</strong></div>
+            <div class="stats-row"><span>Wins</span><strong id="analyticsWins">0</strong></div>
+            <div class="stats-row"><span>Losses</span><strong id="analyticsLosses">0</strong></div>
+            <div class="stats-row"><span>Win rate</span><strong id="analyticsWinRate">0%</strong></div>
+            <div class="stats-row"><span>Total P&L</span><strong id="analyticsTotalPL">$0.00</strong></div>
+            <div class="stats-row"><span>Notes count</span><strong id="analyticsNoteCount">0</strong></div>
+          </div>
+          <div class="card">
+            <h4>Behavior Insights</h4>
+            <div class="stats-row"><span>Average risk</span><strong id="analyticsAvgRisk">0</strong></div>
+            <div class="stats-row"><span>Bias split</span><strong id="analyticsBiasSplit">None</strong></div>
+            <div class="stats-row"><span>Setup count</span><strong id="analyticsSetupCount">0</strong></div>
+          </div>
+          <div class="card">
+            <h4>Review Notes</h4>
+            <textarea data-path="analytics.review" placeholder="What did the app discover?"></textarea>
+            <textarea data-path="analytics.plan" placeholder="Improvement plan or insights..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="performance">
+        <div class="panel-heading">
+          <div>
+            <h3>⚡ PERFORMANCE</h3>
+            <span>Detailed trade metrics and behavior analysis</span>
+          </div>
+        </div>
+        <div class="card performance-card">
+          <h4>Latest metrics</h4>
+          <div class="stats-row"><span>Average trade risk</span><strong id="performanceAvgRisk">0</strong></div>
+          <div class="stats-row"><span>Most used setup</span><strong id="performanceTopSetup">—</strong></div>
+          <div class="stats-row"><span>Strongest bias</span><strong id="performanceTopBias">—</strong></div>
+          <div class="stats-row"><span>Avg result</span><strong id="performanceAvgResult">0</strong></div>
+        </div>
+      </section>
+
+      <section class="panel" id="notes">
+        <div class="panel-heading">
+          <div>
+            <h3>🗒️ NOTES</h3>
+          </div>
+        </div>
+        <div class="card wide-card">
+          <textarea data-path="resources.notes" placeholder="Your trading notes, journal reflections, and ideas..."></textarea>
+        </div>
+      </section>
+
+      <section class="panel" id="goals">
+        <div class="panel-heading">
+          <div>
+            <h3>🎯 GOALS</h3>
+          </div>
+        </div>
+        <div class="card wide-card">
+          <textarea data-path="resources.goals" placeholder="Daily, weekly, and long-term trading goals..."></textarea>
+        </div>
+      </section>
+
+      <section class="panel" id="strategies">
+        <div class="panel-heading">
+          <div>
+            <h3>🧠 STRATEGIES</h3>
+          </div>
+        </div>
+        <div class="card wide-card">
+          <textarea data-path="resources.strategies" placeholder="Your strategy notes, edge, and improvement ideas..."></textarea>
+        </div>
+      </section>
+
+      <section class="panel" id="settings">
+        <div class="panel-heading">
+          <div>
+            <h3>⚙️ SETTINGS</h3>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card small-card">
+            <h4>Theme</h4>
+            <select id="themeSelect" data-path="settings.theme">
+              <option value="light">Light mode</option>
+              <option value="dark">Dark mode</option>
+            </select>
+            <p>Switch between light and dark mode and save your preference.</p>
+          </div>
+          <div class="card small-card">
+            <h4>Data storage</h4>
+            <p>Your journal is saved locally in your browser database via localStorage.</p>
+            <button class="secondary" type="button" id="exportDataBtn">Export Journal JSON</button>
+            <button class="secondary" type="button" id="clearDataBtn">Reset Journal</button>
+          </div>
+        </div>
+        <div class="card wide-card">
+          <h4>App behavior</h4>
+          <p>All fields are editable and analytics update automatically from your trades, notes, and resources.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="app-footer">
+      <p>Created by Emmanuel Njumwa — an experienced trader. Contact: <a href="mailto:emmanuelnjumwa@yahoo.com">emmanuelnjumwa@yahoo.com</a>. Join Discord server <strong>Elite Capital Circle</strong>.</p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
